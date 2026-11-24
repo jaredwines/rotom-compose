@@ -13,13 +13,11 @@ services:
       - type: bind
         source: /mnt/nas-libraries/movies
         target: /data/library/movies
-        read_only: true
         bind:
           create_host_path: false
       - type: bind
         source: /mnt/nas-libraries/shows
         target: /data/library/shows
-        read_only: true
         bind:
           create_host_path: false
       - type: bind
