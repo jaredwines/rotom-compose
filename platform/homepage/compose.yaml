@@ -15,6 +15,7 @@ services:
       - "files.rotom.casa:192.168.1.69"
       - "home-assistant.rotom.casa:192.168.1.69"
       - "homebridge.rotom.casa:192.168.1.69"
+      - "audiobookshelf.rotom.casa:192.168.1.69"
     ports:
       - "3001:3000"
     env_file:
