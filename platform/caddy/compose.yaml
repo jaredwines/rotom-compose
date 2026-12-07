@@ -1,0 +1,106 @@
+services:
+  caddy:
+    image: applegater/caddyui-caddy:v2.69.12
+    container_name: caddy
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - type: bind
+        source: /srv/rotom/appdata/platform/caddy/Caddyfile.bootstrap
+        target: /etc/caddy/Caddyfile
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/caddy/data
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/caddy/config
+        target: /config
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/live/npm-24
+        target: /certs/live/npm-24
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/archive/npm-24
+        target: /certs/archive/npm-24
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/live/npm-16
+        target: /certs/live/npm-16
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/archive/npm-16
+        target: /certs/archive/npm-16
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/live/npm-14
+        target: /certs/live/npm-14
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/archive/npm-14
+        target: /certs/archive/npm-14
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/nas-libraries/games
+        target: /mnt/nas-libraries/library/games
+        read_only: true
+        bind:
+          create_host_path: false
+    command:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p /config/caddy
+        if [ -s /config/caddy/autosave.json ]; then
+          exec caddy run --resume
+        else
+          exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+        fi
+
+  caddyui:
+    image: applegater/caddyui:v2.71.0
+    container_name: caddyui
+    restart: unless-stopped
+    user: "10001:10001"
+    network_mode: host
+    depends_on:
+      caddy:
+        condition: service_healthy
+    environment:
+      CADDYUI_DB: /data/caddyui.db
+      CADDYUI_LISTEN: 127.0.0.1:19081
+      CADDY_ADMIN_URL: http://127.0.0.1:2019
+      CADDYUI_CADDY_DIAL_HOST: 192.168.1.69
+      CADDYUI_INGEST_LISTEN: 127.0.0.1:19019
+      CADDYUI_SYNC_ON_START: "1"
+      CADDYFILE_PATH: /etc/caddy/Caddyfile
+      TZ: America/Los_Angeles
+    volumes:
+      - type: bind
+        source: /srv/rotom/appdata/platform/caddyui/data
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/rotom/appdata/platform/caddy/Caddyfile.bootstrap
+        target: /etc/caddy/Caddyfile
+        read_only: true
+        bind:
+          create_host_path: false

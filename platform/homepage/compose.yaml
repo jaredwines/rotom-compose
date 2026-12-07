@@ -8,6 +8,7 @@ services:
       - "jaredwines.com:192.168.1.69"
       - "rotom.casa:192.168.1.69"
       - "nginx.rotom.casa:192.168.1.69"
+      - "caddy.rotom.casa:192.168.1.69"
       - "arcane.rotom.casa:192.168.1.69"
       - "command-center.rotom.casa:192.168.1.69"
       - "cloud.rotom.casa:192.168.1.69"
