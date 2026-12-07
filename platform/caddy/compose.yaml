@@ -22,42 +22,6 @@ services:
         bind:
           create_host_path: false
       - type: bind
-        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/live/npm-24
-        target: /certs/live/npm-24
-        read_only: true
-        bind:
-          create_host_path: false
-      - type: bind
-        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/archive/npm-24
-        target: /certs/archive/npm-24
-        read_only: true
-        bind:
-          create_host_path: false
-      - type: bind
-        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/live/npm-16
-        target: /certs/live/npm-16
-        read_only: true
-        bind:
-          create_host_path: false
-      - type: bind
-        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/archive/npm-16
-        target: /certs/archive/npm-16
-        read_only: true
-        bind:
-          create_host_path: false
-      - type: bind
-        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/live/npm-14
-        target: /certs/live/npm-14
-        read_only: true
-        bind:
-          create_host_path: false
-      - type: bind
-        source: /srv/rotom/appdata/platform/nginx-proxy-manager/letsencrypt/archive/npm-14
-        target: /certs/archive/npm-14
-        read_only: true
-        bind:
-          create_host_path: false
-      - type: bind
         source: /mnt/nas-libraries/games
         target: /mnt/nas-libraries/library/games
         read_only: true
