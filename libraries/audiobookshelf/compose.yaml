@@ -10,7 +10,6 @@ services:
       - ALL
     environment:
       TZ: America/Los_Angeles
-      ROUTER_BASE_PATH: /
     ports:
       - "127.0.0.1:13378:80"
     volumes:
