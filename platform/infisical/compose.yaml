@@ -1,0 +1,47 @@
+services:
+  infisical:
+    image: infisical/infisical:v0.167.23@sha256:5d6342838a2ffecc433d6c78c86ea7ca62ff0dab8d2fa26333bceee7ddaa5ad6
+    container_name: infisical
+    restart: unless-stopped
+    depends_on:
+      infisical-db:
+        condition: service_healthy
+      infisical-redis:
+        condition: service_started
+    env_file:
+      - /srv/rotom/secrets/platform/infisical/backend.env
+    ports:
+      - "127.0.0.1:8871:8080"
+    networks:
+      - infisical
+
+  infisical-db:
+    image: postgres:14.20-alpine@sha256:99b1da76e9e628f519f2aff2a2595128d7abb377ee1d7cc991ee45257efb05f0
+    container_name: infisical-db
+    restart: unless-stopped
+    env_file:
+      - /srv/rotom/secrets/platform/infisical/postgres.env
+    volumes:
+      - /srv/rotom/appdata/platform/infisical/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --username=$${POSTGRES_USER} --dbname=$${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - infisical
+
+  infisical-redis:
+    image: redis:7.4.6-alpine@sha256:3b73847e72874be07e6657b129a94761662b79bc0f679273757d4218573b2a98
+    container_name: infisical-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - /srv/rotom/appdata/platform/infisical/redis:/data
+    networks:
+      - infisical
+
+networks:
+  infisical:
+    name: infisical
+    internal: true
