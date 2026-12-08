@@ -44,4 +44,3 @@ services:
 networks:
   infisical:
     name: infisical
-    internal: true
